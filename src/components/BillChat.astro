@@ -1,0 +1,74 @@
+---
+// Ask Bill chat widget. Talks to /api/bill (a Vercel Function); behavior lives in /scripts/bill.js.
+const face = `<g class="askbill-body"><use href="#askbill-art"/><circle class="askbill-eye" cx="27" cy="34" r="2.6" fill="#0A0A0A"/><circle class="askbill-eye" cx="38" cy="34" r="2.6" fill="#0A0A0A"/><path class="askbill-smile" d="M25 41 q7.5 7 15 0" stroke="#0A0A0A" stroke-width="2.6" fill="none" stroke-linecap="round"/><ellipse class="askbill-open" cx="32.5" cy="43" rx="5" ry="3.6" fill="#0A0A0A"/></g>`;
+---
+<div class="askbill" id="askbill">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <g id="askbill-art">
+                <rect x="4" y="12" width="92" height="50" rx="7" fill="#C2632A" stroke="#0A0A0A" stroke-width="3.5"/>
+                <rect x="9" y="17" width="82" height="40" rx="4" fill="none" stroke="#F5F3F0" stroke-width="1.6"/>
+                <text x="13" y="30" font-family="Inter, sans-serif" font-weight="900" font-size="9" fill="#F5F3F0">1</text>
+                <text x="81" y="53" font-family="Inter, sans-serif" font-weight="900" font-size="9" fill="#F5F3F0">1</text>
+                <circle cx="61" cy="37" r="11" fill="#F5F3F0"/>
+                <text x="61" y="42.5" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="15" fill="#C2632A">$</text>
+            </g>
+        </defs>
+    </svg>
+
+    <div class="askbill-launch" id="askbillLaunch">
+        <div class="askbill-teaser" id="askbillTeaser" hidden>
+            <button class="askbill-teaser-x" id="askbillTeaserClose" aria-label="Dismiss">✕</button>
+            <b>Hi, I’m Bill</b>
+            I’m a DAF dollar. Ask me how DAFs work, or how I could be doing more than sitting in an index fund.
+        </div>
+        <button class="askbill-launcher" id="askbillOpen" aria-label="Open Ask Bill chat" aria-expanded="false" aria-controls="askbillPanel">
+            <span class="askbill-avatar"><svg class="askbill-face" width="40" height="30" viewBox="0 0 100 74" aria-hidden="true" set:html={face} /></span>
+            <span class="askbill-label">Ask Bill<span class="askbill-sub">DAF questions, answered</span></span>
+        </button>
+    </div>
+
+    <section class="askbill-panel" id="askbillPanel" role="dialog" aria-label="Ask Bill" hidden>
+        <header class="askbill-head">
+            <div class="askbill-head-avatar"><svg class="askbill-face" id="askbillFace" width="46" height="34" viewBox="0 0 100 74" aria-hidden="true" set:html={face} /></div>
+            <div>
+                <div class="askbill-title">Ask Bill</div>
+                <div class="askbill-subtitle">A talking DAF dollar. Here to explain, not to advise.</div>
+            </div>
+            <div class="askbill-actions">
+                <button class="askbill-icon" id="askbillReset" title="Start over" aria-label="Start over">↺</button>
+                <button class="askbill-icon" id="askbillClose" title="Close" aria-label="Close">✕</button>
+            </div>
+        </header>
+
+        <div class="askbill-thread" id="askbillThread" aria-live="polite">
+            <div class="askbill-msg askbill-from-bill" id="askbillHello">
+                <div class="askbill-who">Bill</div>
+                <p>Hey! I’m Bill, a DAF dollar. I went into a DAF one December and spent years parked in an index fund. So I have opinions.</p>
+                <p>Ask me how DAFs work, or how DAF money can do more good while it waits. I answer from DAF Commons’ guides and show you where each answer comes from.</p>
+            </div>
+            <a class="askbill-video" href="/meet-bill" id="askbillVideo">
+                <span class="askbill-thumb"><svg class="askbill-face" width="64" height="47" viewBox="0 0 100 74" aria-hidden="true" set:html={face} /><span class="askbill-play">▶</span></span>
+                <span><span class="askbill-video-t">Watch my story</span><span class="askbill-video-m">The DAF Dollar Journey · 2 min</span></span>
+            </a>
+            <div class="askbill-starters" id="askbillStarters">
+                <div class="askbill-label-sm">Try asking</div>
+                <div class="askbill-chips">
+                    <button class="askbill-chip">What is a DAF, in plain English?</button>
+                    <button class="askbill-chip">Can a DAF invest for impact?</button>
+                    <button class="askbill-chip">What’s a multi-donor DAF?</button>
+                    <button class="askbill-chip">How can I get involved with DAF Commons?</button>
+                </div>
+            </div>
+        </div>
+
+        <form class="askbill-composer" id="askbillForm">
+            <div class="askbill-row">
+                <input id="askbillInput" maxlength="1500" autocomplete="off" placeholder="Ask Bill about DAFs…" aria-label="Your question">
+                <button class="askbill-send" type="submit" aria-label="Send">↑</button>
+            </div>
+            <p class="askbill-fine">Bill explains; he doesn’t give financial, tax or legal advice. Please don’t share personal details. Chats are saved anonymously to improve Bill.</p>
+        </form>
+    </section>
+</div>
+<script is:inline src="/scripts/bill.js"></script>

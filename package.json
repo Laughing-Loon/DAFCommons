@@ -9,7 +9,12 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@supabase/supabase-js": "^2.120.0",
     "@vercel/analytics": "^1.6.1",
     "astro": "^5.17.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12"
   }
 }

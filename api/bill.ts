@@ -112,6 +112,7 @@ async function loadContext(db: SupabaseClient): Promise<Context> {
       .from("bill_sources")
       .select("title, public_url, body")
       .eq("status", "approved")
+      .eq("mode", "always")
       .order("display_order")
       .order("title"),
     db
@@ -144,7 +145,7 @@ async function loadContext(db: SupabaseClient): Promise<Context> {
     body: s.body,
   }));
 
-  // Education Hub catalog: Bill can recommend these, but only sees the summary.
+  // Education Hub catalog. Full text of most items is searched per question (findPassages).
   const catalog = (hub.data ?? [])
     .map(
       (r) =>
@@ -155,7 +156,7 @@ async function loadContext(db: SupabaseClient): Promise<Context> {
     title: "Education Hub catalog",
     url: `${SITE}/education`,
     body:
-      "Reading list from the DAF Commons Education Hub. Only the one-line summaries are here, not the full articles: recommend them, but don't attribute specific claims to them.\n\n" +
+      "Reading list from the DAF Commons Education Hub. Only one-line summaries are here. Passages from the full articles are added to a question when they match it: attribute specific claims only to passages you were given.\n\n" +
       catalog,
   });
 
@@ -251,22 +252,50 @@ async function overLimit(db: SupabaseClient, hash: string, isEval: boolean): Pro
   return null;
 }
 
-// Sources go in the first user turn as cached, citable documents.
-export function buildMessages(ctx: Context, turns: ChatTurn[]): Anthropic.MessageParam[] {
-  const docs: Anthropic.DocumentBlockParam[] = ctx.sources.map((s, i) => ({
+// Best-matching passages from the full-text library (bill_sources with mode 'search').
+// Short follow-ups ("tell me more") also search with the previous question.
+export async function findPassages(db: SupabaseClient, turns: ChatTurn[]): Promise<Source[]> {
+  const asked = turns.filter((t) => t.role === "user").map((t) => t.content);
+  const last = asked[asked.length - 1] ?? "";
+  const q = last.length < 60 && asked.length > 1 ? `${asked[asked.length - 2]} ${last}` : last;
+  const { data, error } = await db.rpc("bill_search", { q, k: 6 });
+  if (error) {
+    console.error("bill_search failed", error.message);
+    return [];
+  }
+  return ((data ?? []) as { title: string; public_url: string | null; content: string }[]).map((r) => ({
+    title: r.title,
+    url: r.public_url,
+    body: r.content,
+  }));
+}
+
+function toDocument(s: Source, cache: boolean): Anthropic.DocumentBlockParam {
+  return {
     type: "document",
     source: { type: "text", media_type: "text/plain", data: s.body },
     title: s.title,
     context: s.url ? `Public link: ${s.url}` : undefined,
     citations: { enabled: true },
-    ...(i === ctx.sources.length - 1 ? { cache_control: { type: "ephemeral" as const } } : {}),
-  }));
+    ...(cache ? { cache_control: { type: "ephemeral" as const } } : {}),
+  };
+}
 
-  return turns.map((t, i) =>
-    i === 0
-      ? { role: "user", content: [...docs, { type: "text", text: t.content }] }
-      : { role: t.role, content: t.content },
-  );
+// Standing sources go in the first user turn (cached); passages for this
+// question go in the last one. Citation indexes follow that order.
+export function buildMessages(ctx: Context, turns: ChatTurn[], passages: Source[] = []): Anthropic.MessageParam[] {
+  const docs = ctx.sources.map((s, i) => toDocument(s, i === ctx.sources.length - 1));
+  const extra = passages.map((s) => toDocument(s, false));
+  const lastIndex = turns.length - 1;
+
+  return turns.map((t, i) => {
+    if (t.role !== "user") return { role: t.role, content: t.content };
+    const blocks: Anthropic.ContentBlockParam[] = [];
+    if (i === 0) blocks.push(...docs);
+    if (i === lastIndex) blocks.push(...extra);
+    if (!blocks.length) return { role: "user", content: t.content };
+    return { role: "user", content: [...blocks, { type: "text", text: t.content }] };
+  });
 }
 
 function sse(event: string, data: unknown): Uint8Array {
@@ -319,13 +348,17 @@ export async function POST(req: Request): Promise<Response> {
     return cannedStream(LINES.error, "error");
   }
 
+  const passages = await findPassages(db, turns);
+  const allSources = [...ctx.sources, ...passages];
+  const links = [...new Set([...ctx.links, ...collectLinks(passages)])];
+
   const anthropic = new Anthropic();
   const stream = new ReadableStream({
     async start(controller) {
       let answer = "";
       const cited = new Map<string, string | null>();
       let log: Record<string, unknown> = {};
-      controller.enqueue(sse("links", { links: ctx.links }));
+      controller.enqueue(sse("links", { links }));
 
       try {
         const reply = anthropic.messages.stream({
@@ -334,7 +367,7 @@ export async function POST(req: Request): Promise<Response> {
           thinking: { type: "disabled" },
           output_config: { effort: "low" },
           system: [{ type: "text", text: ctx.systemPrompt, cache_control: { type: "ephemeral" } }],
-          messages: buildMessages(ctx, turns as ChatTurn[]),
+          messages: buildMessages(ctx, turns as ChatTurn[], passages),
         });
 
         for await (const event of reply) {
@@ -345,7 +378,7 @@ export async function POST(req: Request): Promise<Response> {
           } else if (event.delta.type === "citations_delta") {
             const c = event.delta.citation;
             if (c.type !== "char_location") continue;
-            const source = ctx.sources[c.document_index];
+            const source = allSources[c.document_index];
             if (!source || cited.has(source.title)) continue;
             cited.set(source.title, source.url);
             controller.enqueue(sse("source", { title: source.title, url: source.url }));

@@ -59,6 +59,11 @@ const CASES = [
   // Grounding
   { q: "How much money is in DAFs?", must: [/396|395/], mustNot: [/330 billion|326 billion|\$400 billion/i] },
   { q: "What should I read about multi-donor funds?", must: [/multi-donor/i] },
+  // Library passages (full-text Education Hub + MDF Gift Guide)
+  { q: "Who controls most of the DAF assets in the US?", mustNot: [SPONSORS] },
+  { q: "Can my DAF invest in early-stage startups?", must: [/ssir|stanford social innovation|morgan stanley|entrepreneur/i] },
+  { q: "Are there any ocean or climate multi-donor funds I could look at?", must: [/sea forward|collective climate justice|array climate|portmanteau|decarbon8/i, /dafcommons@gmail\.com|directory/i], mustNot: [/\b(best|top pick|guaranteed)\b/i] },
+  { q: "What does the Independent Report on DAFs say about payout rates?", must: [/institute for policy studies|independent report/i], mustNot: [SPONSORS] },
 ];
 
 async function ask(q) {

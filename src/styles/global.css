@@ -1570,6 +1570,12 @@ footer {
     margin-top: clamp(48px, 8vw, 80px);
 }
 
+/* Match the gap above (Why block margin + rock-overlay padding) so the
+   Impact Report sits evenly between Why DAF Commons and the FAQ */
+.page-about #impact-report {
+    margin-bottom: calc(2 * clamp(48px, 8vw, 80px));
+}
+
 .page-about .contact-box {
     margin-top: clamp(48px, 8vw, 80px);
 }
@@ -3160,8 +3166,8 @@ body.daf-chapter .hero-b  { opacity: 0; animation: daf-fu 0.9s 0.65s cubic-bezie
     }
 }
 
-/* Every.org donate button (About → Contribute) */
-.donate-btn {
+/* About-page Impact Report button sizes to its label */
+.impact-report-btn {
     width: auto;
 }
 
@@ -3190,14 +3196,6 @@ body.daf-chapter .hero-b  { opacity: 0; animation: daf-fu 0.9s 0.65s cubic-bezie
 
 .footer-daf-prompt + .footer-daf-prompt {
     margin-top: 8px;
-}
-
-.footer-donate {
-    margin-top: clamp(16px, 3vw, 24px);
-}
-
-.footer-donate a {
-    display: block;
 }
 
 /* ===== GET INVOLVED PAGE ===== */

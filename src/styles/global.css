@@ -3160,8 +3160,8 @@ body.daf-chapter .hero-b  { opacity: 0; animation: daf-fu 0.9s 0.65s cubic-bezie
     }
 }
 
-/* Every.org donate button (About → Contribute) */
-.donate-btn {
+/* About-page Impact Report button sizes to its label */
+.impact-report-btn {
     width: auto;
 }
 
@@ -3190,14 +3190,6 @@ body.daf-chapter .hero-b  { opacity: 0; animation: daf-fu 0.9s 0.65s cubic-bezie
 
 .footer-daf-prompt + .footer-daf-prompt {
     margin-top: 8px;
-}
-
-.footer-donate {
-    margin-top: clamp(16px, 3vw, 24px);
-}
-
-.footer-donate a {
-    display: block;
 }
 
 /* ===== GET INVOLVED PAGE ===== */

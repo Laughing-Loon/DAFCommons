@@ -1570,6 +1570,12 @@ footer {
     margin-top: clamp(48px, 8vw, 80px);
 }
 
+/* Match the gap above (Why block margin + rock-overlay padding) so the
+   Impact Report sits evenly between Why DAF Commons and the FAQ */
+.page-about #impact-report {
+    margin-bottom: calc(2 * clamp(48px, 8vw, 80px));
+}
+
 .page-about .contact-box {
     margin-top: clamp(48px, 8vw, 80px);
 }

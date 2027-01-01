@@ -1571,9 +1571,17 @@ footer {
 }
 
 /* Match the gap above (Why block margin + rock-overlay padding) so the
-   Impact Report sits evenly between Why DAF Commons and the FAQ */
-.page-about #impact-report {
+   Impact Report and Fiscal Sponsor sit evenly between Why DAF Commons and the FAQ */
+.page-about #impact-report,
+.page-about #fiscal-sponsor {
     margin-bottom: calc(2 * clamp(48px, 8vw, 80px));
+}
+
+.fiscal-sponsor-logo {
+    display: block;
+    width: clamp(180px, 22vw, 240px);
+    height: auto;
+    margin-top: clamp(20px, 3vw, 28px);
 }
 
 .page-about .contact-box {

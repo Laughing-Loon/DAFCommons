@@ -23,7 +23,7 @@ import Base from '../layouts/Base.astro';
                     </p>
                     <div class="team-grid">
                         <div class="team-card scroll-animate">
-                            <img class="team-photo" data-src="about_team_1_photo" src="" alt="">
+                            <img class="team-photo" data-src="about_team_1_photo_hosted" src="/images/team/claire-raffel.jpg" alt="Claire Raffel">
                             <div class="team-name" data-content="about_team_1_name">Claire Raffel</div>
                             <div class="team-role" data-content="about_team_1_role">Co-founder</div>
                             <p class="team-description" data-content="about_team_1_description">Always looking for ways to make bad puns using the "AF" in DAF</p>
@@ -103,10 +103,6 @@ import Base from '../layouts/Base.astro';
                     </p>
                     <div class="collaborator-grid">
                         <div class="collaborator-card scroll-animate">
-                            <img class="collaborator-logo" data-src="about_collab_1_logo" src="" alt="CataCap">
-                            <div class="collaborator-name" data-content="about_collab_1">CataCap</div>
-                        </div>
-                        <div class="collaborator-card scroll-animate">
                             <img class="collaborator-logo" data-src="about_collab_2_logo" src="" alt="Sea Forward Fund">
                             <div class="collaborator-name" data-content="about_collab_2">Sea Forward Fund</div>
                         </div>
@@ -115,6 +111,13 @@ import Base from '../layouts/Base.astro';
                             <div class="collaborator-name" data-content="about_collab_3">Collective Climate Justice Fund</div>
                         </div>
                     </div>
+                </div>
+
+                <!-- Fiscal Sponsor -->
+                <div class="about-text-block scroll-animate" id="fiscal-sponsor">
+                    <div class="about-label" data-content="about_sponsor_label">Our Fiscal Sponsor</div>
+                    <p class="about-body" data-content="about_sponsor_body">DAF Commons is fiscally sponsored by Forward Global.</p>
+                    <img class="fiscal-sponsor-logo" data-src="about_sponsor_logo" src="/images/forward-global-logo.png" alt="Forward Global" width="1081" height="374">
                 </div>
 
                 <!-- FAQ -->
@@ -161,14 +164,14 @@ import Base from '../layouts/Base.astro';
                                 <span data-content="about_faq_6_question">How are we supported?</span>
                                 <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                             </button>
-                            <div class="faq-answer"><div class="faq-answer-inner" data-content="about_faq_6_answer">We are supported by individual DAF holders and in-kind support from CataCap. If you'd like to support us with a grant or donation, shoot us an email at DAFCommons@gmail.com</div></div>
+                            <div class="faq-answer"><div class="faq-answer-inner" data-content="about_faq_6_answer">We are supported by individual DAF holders. If you'd like to support us with a grant or donation, shoot us an email at DAFCommons@gmail.com</div></div>
                         </div>
                         <div class="faq-item">
                             <button class="faq-question" data-faq-toggle>
                                 <span data-content="about_faq_7_question">Is DAF Commons affiliated with a specific DAF Sponsor?</span>
                                 <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                             </button>
-                            <div class="faq-answer"><div class="faq-answer-inner" data-content="about_faq_7_answer">No, we are sponsor agnostic and are focused on the DAF holders seeking to move their capital into alignment with their values. That said, we are fiscally sponsored by CataCap.</div></div>
+                            <div class="faq-answer"><div class="faq-answer-inner" data-content="about_faq_7_answer">No, we are sponsor agnostic and are focused on the DAF holders seeking to move their capital into alignment with their values. That said, we are fiscally sponsored by Forward Global.</div></div>
                         </div>
                     </div>
                 </div>
